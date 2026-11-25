@@ -1,0 +1,33 @@
+{
+  "id": "wonderland-meal-planner-app",
+  "short_name": "Wonderland",
+  "name": "Wonderland Meal Planner",
+  "description": "Alice in Wonderland Pay-Period Meal Planner, Larder & Shopping Trip Companion",
+  "icons": [
+    {
+      "src": "/logo-icon.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-icon.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-icon.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "background_color": "#0b0a1c",
+  "theme_color": "#0b0a1c",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any"
+}

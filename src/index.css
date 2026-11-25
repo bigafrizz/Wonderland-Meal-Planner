@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #0b0a1c;
+    --bg-elevated: #13122b;
+    --card-bg: #171535;
+    --card-border: #2a2652;
+    --primary: #8b5cf6;
+    --primary-hover: #7c3aed;
+    --gold: #f59e0b;
+    --crimson: #e11d48;
+    --teal: #14b8a6;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-wonderland {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+}
+
+.font-storybook {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Enchanted Midnight Wonderland Dark Surface Utilities */
+.bg-slate-950 {
+  background-color: #0b0a1c;
+}
+.bg-slate-900 {
+  background-color: #13122b;
+}
+.bg-slate-850 {
+  background-color: #191738;
+}
+.bg-slate-800 {
+  background-color: #211f45;
+}
+.border-slate-800 {
+  border-color: #2a2652;
+}
+.border-slate-750 {
+  border-color: #342f63;
+}
+.border-slate-700 {
+  border-color: #3e3875;
+}
+
+/* Light Theme ("Mad Tea Party Parchment") Overrides */
+html.light,
+html.light body,
+html.light .min-h-screen {
+  background-color: #fbf7ef !important;
+  color: #1e1b4b !important;
+}
+
+html.light header {
+  background-color: rgba(255, 252, 245, 0.96) !important;
+  border-color: #e5dcc8 !important;
+  color: #1e1b4b !important;
+}
+
+html.light .bg-slate-950,
+html.light .bg-slate-900 {
+  background-color: #ffffff !important;
+  color: #1e1b4b !important;
+  border-color: #e5dcc8 !important;
+}
+
+html.light .bg-slate-850,
+html.light .bg-slate-800 {
+  background-color: #f6efe2 !important;
+  color: #1e1b4b !important;
+  border-color: #dfd3bc !important;
+}
+
+html.light .border-slate-800,
+html.light .border-slate-750,
+html.light .border-slate-700 {
+  border-color: #e5dcc8 !important;
+}
+
+html.light .text-slate-100,
+html.light .text-slate-200,
+html.light .text-white {
+  color: #1e1b4b !important;
+}
+
+html.light .text-slate-300,
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light input,
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #1e1b4b !important;
+  border-color: #d6c8ad !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.light button.bg-slate-800 {
+  background-color: #efe5d3 !important;
+  color: #1e1b4b !important;
+  border-color: #d6c8ad !important;
+}
+
+html.light button.bg-slate-800:hover {
+  background-color: #e4d5ba !important;
+  color: #0f172a !important;
+}
+
+/* Keep explicit gradient/accent button text crisp white in light mode */
+html.light .wl-btn-primary,
+html.light .wl-btn-primary span,
+html.light .bg-violet-600,
+html.light .bg-indigo-600,
+html.light .bg-emerald-600,
+html.light .bg-rose-600 {
+  color: #ffffff !important;
+}
+
+/* Custom Scrollbars for Tablet Touch Scrolling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(19, 18, 43, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: #3e3875;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Safe area bottom padding for phone bottom navigation bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+
+  html,
+  body,
+  .min-h-screen,
+  main {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .print\:block {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}
