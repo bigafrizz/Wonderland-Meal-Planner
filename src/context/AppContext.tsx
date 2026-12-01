@@ -119,16 +119,16 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const DEFAULT_PANTRY: PantryItem[] = [
-  { id: 'p1', name: 'Eggs', category: 'Dairy & Eggs', quantity: 12, unit: 'count', minThreshold: 6, expirationDate: '2026-08-10', lastUpdated: new Date().toISOString() },
-  { id: 'p2', name: 'Bagels & Cereal', category: 'Bakery & Bread', quantity: 2, unit: 'boxes', minThreshold: 1, lastUpdated: new Date().toISOString() },
-  { id: 'p3', name: 'Pop Tarts', category: 'Beverages & Snacks', quantity: 1, unit: 'box', minThreshold: 1, lastUpdated: new Date().toISOString() },
-  { id: 'p4', name: 'Jasmine Rice', category: 'Pantry & Canned', quantity: 5, unit: 'lbs', minThreshold: 2, lastUpdated: new Date().toISOString() },
-  { id: 'p5', name: 'Fettuccine Pasta', category: 'Pantry & Canned', quantity: 2, unit: 'lbs', minThreshold: 1, lastUpdated: new Date().toISOString() },
-  { id: 'p6', name: 'Olive Oil', category: 'Spices & Baking', quantity: 1, unit: 'bot', minThreshold: 0.5, lastUpdated: new Date().toISOString() },
-  { id: 'p7', name: 'Garlic', category: 'Produce', quantity: 6, unit: 'cloves', minThreshold: 3, lastUpdated: new Date().toISOString() },
-  { id: 'p8', name: 'Chicken Breast', category: 'Meat & Seafood', quantity: 2, unit: 'lbs', minThreshold: 1, lastUpdated: new Date().toISOString() },
-  { id: 'p9', name: 'Soy Sauce', category: 'Spices & Baking', quantity: 4, unit: 'bot', minThreshold: 1, lastUpdated: new Date().toISOString() },
-  { id: 'p10', name: 'Flour Tortillas', category: 'Bakery & Bread', quantity: 8, unit: 'whole', minThreshold: 4, lastUpdated: new Date().toISOString() }
+  { id: 'p1', name: 'Eggs', category: 'Dairy & Eggs', quantity: 12, unit: 'count', minThreshold: 0, expirationDate: '2026-08-10', lastUpdated: new Date().toISOString() },
+  { id: 'p2', name: 'Bagels & Cereal', category: 'Bakery & Bread', quantity: 2, unit: 'boxes', minThreshold: 0, lastUpdated: new Date().toISOString() },
+  { id: 'p3', name: 'Pop Tarts', category: 'Beverages & Snacks', quantity: 1, unit: 'box', minThreshold: 0, lastUpdated: new Date().toISOString() },
+  { id: 'p4', name: 'Jasmine Rice', category: 'Pantry & Canned', quantity: 5, unit: 'lbs', minThreshold: 0, lastUpdated: new Date().toISOString() },
+  { id: 'p5', name: 'Fettuccine Pasta', category: 'Pantry & Canned', quantity: 2, unit: 'lbs', minThreshold: 0, lastUpdated: new Date().toISOString() },
+  { id: 'p6', name: 'Olive Oil', category: 'Spices & Baking', quantity: 1, unit: 'bot', minThreshold: 0, lastUpdated: new Date().toISOString() },
+  { id: 'p7', name: 'Garlic', category: 'Produce', quantity: 6, unit: 'cloves', minThreshold: 0, lastUpdated: new Date().toISOString() },
+  { id: 'p8', name: 'Chicken Breast', category: 'Meat & Seafood', quantity: 2, unit: 'lbs', minThreshold: 0, lastUpdated: new Date().toISOString() },
+  { id: 'p9', name: 'Soy Sauce', category: 'Spices & Baking', quantity: 4, unit: 'bot', minThreshold: 0, lastUpdated: new Date().toISOString() },
+  { id: 'p10', name: 'Flour Tortillas', category: 'Bakery & Bread', quantity: 8, unit: 'whole', minThreshold: 0, lastUpdated: new Date().toISOString() }
 ];
 
 const createEmptyMeals = (): MealsRecord => ({
@@ -940,7 +940,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           category: item.category,
           quantity: amountToAdd,
           unit: item.unit,
-          minThreshold: 1,
+          minThreshold: 0,
           lastUpdated: nowIso
         });
       }

@@ -28,7 +28,7 @@ export const PantryTracker: React.FC = () => {
   const [category, setCategory] = useState<PantryCategory>('Pantry & Canned');
   const [quantity, setQuantity] = useState(1);
   const [unit, setUnit] = useState('count');
-  const [minThreshold, setMinThreshold] = useState(1);
+  const [minThreshold, setMinThreshold] = useState(0);
   const [expirationDate, setExpirationDate] = useState('');
   const [notes, setNotes] = useState('');
 
@@ -94,7 +94,7 @@ export const PantryTracker: React.FC = () => {
     setCategory('Pantry & Canned');
     setQuantity(1);
     setUnit('count');
-    setMinThreshold(1);
+    setMinThreshold(0);
     setExpirationDate('');
     setNotes('');
     setEditingItem(null);
@@ -426,7 +426,10 @@ export const PantryTracker: React.FC = () => {
                     step="0.1"
                     min="0"
                     value={minThreshold}
-                    onChange={(e) => setMinThreshold(parseFloat(e.target.value) || 1)}
+                    onChange={(e) => {
+                      const parsed = parseFloat(e.target.value);
+                      setMinThreshold(Number.isNaN(parsed) ? 0 : Math.max(0, parsed));
+                    }}
                     className="w-full min-h-[44px] px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-slate-100 focus:outline-none focus:border-violet-500 text-sm"
                   />
                 </div>

@@ -1,6 +1,6 @@
 export const APP_NAME = 'Wonderland Meal Planner';
 export const APP_SHORT_NAME = 'Wonderland';
-export const APP_VERSION = '2.0.0';
+export const APP_VERSION = '2.0.1';
 export const APP_PACKAGE_ID = 'com.wonderland.mealplanner';
 
 // Pre-configured GitHub repository for automated APK release checks
